@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Inline Demo - list map</title>
+
+    <!-- React and ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel compiler to handle JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- React DevTools (optional, port 8097) -->
+    <script src="http://localhost:8097"></script>
+  </head>
+
+  <body>
+    <div id="app"></div>
+
+    <!-- React JSX code -->
+    <script type="text/babel">
+      function Header({ title }) {
+        console.log(title);
+        return <h1>{title ? title : 'Default title'}</h1>;
+      }
+
+        function HomePage() {
+        const names = ['Ada Lovelace', 'Grace Hopper', 'Margaret Hamilton'];
+
+        return (
+            <div>
+            <Header title="Develop. Preview. Ship." />
+            <ul>
+                {names.map((name) => (
+                <li key={name}>{name}</li> //You can use the names for now since they are currently unique, but it's recommended to use something guaranteed to be unique, like an item ID.
+                ))}
+            </ul>
+            </div>
+        );
+        }
+
+      // Ensure the element reference is retrieved via document.getElementById
+      const app = document.getElementById('app');
+      const root = ReactDOM.createRoot(app);
+      root.render(<HomePage />);
+    </script>
+  </body>
+</html>

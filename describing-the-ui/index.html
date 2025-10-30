@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Inline Demo</title>
+
+    <!-- React and ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel compiler to handle JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  </head>
+
+  <body>
+    <div id="app"></div>
+
+    <!-- React JSX code -->
+    <script type="text/babel">
+        // 🔴 Never define a component inside another component!
+        // Instead, define every component at the top level:
+        function Profile() {
+        return (
+            <img
+            src="https://i.imgur.com/MK3eW3As.jpg"
+            alt="Katherine Johnson"
+            />
+        );
+        }
+
+        function Gallery() {
+        return (
+            <section>
+                <h1>Amazing scientists</h1>
+                <Profile />
+                <Profile />
+                <Profile />
+            </section>
+        );
+        }
+
+      // Ensure the element reference is retrieved via document.getElementById
+      const app = document.getElementById('app');
+      const root = ReactDOM.createRoot(app);
+      root.render(<Gallery />);
+    </script>
+  </body>
+</html>
