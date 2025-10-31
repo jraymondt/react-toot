@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Passing Props Demo - JSX Version</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .avatar {
+            border-radius: 50%;
+            margin: 10px;
+            border: 2px solid #ccc;
+        }
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+        div {
+            text-align: center;
+        }
+    </style>
+    <!-- React and ReactDOM from CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- Babel for JSX transpilation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- Your React components in JSX -->
+    <script type="text/babel">
+        function Button({ onClick, children }) {
+            return (
+                <button onClick={e => {
+                    e.stopPropagation();
+                    onClick();
+                    }}>
+                    {children}
+                </button>
+            );
+        }
+
+        function PlayButton({ movieName }) {
+            function handlePlayClick() {
+                alert(`Playing ${movieName}!`);
+            }
+
+            return (
+                <Button onClick={handlePlayClick}>
+                    Play "{movieName}"
+                </Button>
+            );
+        }
+
+        function UploadButton() {
+            return (
+                <Button onClick={() => alert('Uploading!')}>
+                    Upload Image
+                </Button>
+            );
+        }
+
+        function Toolbar() {
+            return (
+                <div className="Toolbar" onClick={() => {
+                alert('You clicked on the tool!');
+                }}>
+                    <button onClick={() => alert('Playing!')}>
+                        Play Kiki's Delivery Service
+                    </button>
+                    <button onClick={() => alert('Uploading!')}>
+                        Upload Conciousness
+                    </button>
+                </div>
+            );
+        }
+
+        // App component
+        function App() {
+            return <Toolbar />;
+        }
+
+        // Render the App
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
